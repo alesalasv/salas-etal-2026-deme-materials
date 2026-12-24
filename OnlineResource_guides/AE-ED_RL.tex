@@ -1,0 +1,294 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,graphicx,array,longtable}
+\usepackage[body={18cm,23.94cm}]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\raggedright
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\paso}[2]{\par\hangindent=2em\makebox[2em][l]{\textbf{#1.}}#2\par}
+\newcommand{\detalle}[1]{\par\begingroup\leftskip=2em\hangindent=1.3em\makebox[1.3em][l]{$\bullet$}#1\par\endgroup}
+\newcommand{\grafica}[1]{\par\medskip\begin{minipage}{\linewidth}
+\textbf{#1}\par\smallskip
+\fbox{\parbox[c][5cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\itshape Adjunte aquí la gráfica.}}
+\end{minipage}\par}
+% Si falta una imagen, indique su ruta en el espacio reservado.
+\newcommand{\conimagen}[2]{%
+  \begingroup
+  \def\ausente{\fbox{\parbox[c][1.6cm][c]{.86\linewidth}{\centering\scriptsize\ttfamily images/\\#1}}}%
+  \IfFileExists{images/#1}{#2}{%
+  \IfFileExists{images/#1.pdf}{#2}{%
+  \IfFileExists{images/#1.png}{#2}{%
+  \IfFileExists{images/#1.jpg}{#2}{%
+  \IfFileExists{images/#1.jpeg}{#2}{%
+  \IfFileExists{images/#1.PNG}{#2}{%
+  \IfFileExists{images/#1.JPG}{#2}{\ausente}}}}}}}%
+  \endgroup}
+\begin{document}
+\begin{center}
+\Large\bfseries ACTIVIDAD EXPERIMENTAL\\Circuitos RL\\[4pt]
+\normalsize Valor total de la actividad\quad 100 puntos
+\end{center}
+
+
+\section*{OBJETIVOS DE APRENDIZAJE}
+\paso{a}{Resolver la ecuación diferencial del circuito RL con una fuente de voltaje constante.}
+\paso{b}{Contrastar gráficamente la solución teórica con las mediciones del circuito RL.}
+\section*{INSTRUCCIONES GENERALES}
+Descargue la plantilla de la actividad y complete todos sus apartados.
+\paso{1}{Verifique que la guía tenga \pageref{final} páginas.}
+\paso{2}{Investigue y defina los conceptos que utilizará en el experimento.}
+\paso{3}{Siga el procedimiento de la guía y anote los resultados en la plantilla.}
+\paso{4}{Analice los resultados y formule conclusiones que expliquen el comportamiento observado.}
+Realice la actividad de forma individual y entréguela en el entorno del curso en la fecha indicada en la orientación de la asignatura.
+
+\section*{NOTA TEÓRICA}
+\subsection*{Circuitos eléctricos}
+La carga eléctrica $Q$ se mide en culombios (C). Las cargas de igual signo se repelen y las de signo opuesto se atraen. Un cuerpo es eléctricamente neutro cuando sus cargas positivas y negativas se compensan. Una separación de cargas puede dar lugar a una descarga eléctrica, como ocurre en un relámpago.
+
+En un conductor, los portadores de carga se desplazan con mayor facilidad que en un aislante. La corriente eléctrica $I(t)$ mide la carga neta que atraviesa una sección del conductor por unidad de tiempo.
+\[ I(t)=\frac{dQ}{dt}\tag{1} \]
+En el Sistema Internacional, un amperio equivale a un culombio por segundo ($1\,\mathrm{A}=1\,\mathrm{C/s}$).
+
+Una diferencia de potencial puede producir un movimiento neto de cargas. El voltaje $V$ expresa la diferencia de energía potencial eléctrica por unidad de carga y se mide en voltios ($1\,\mathrm{V}=1\,\mathrm{J/C}$). El conductor ofrece resistencia al paso de la corriente y disipa energía en forma de calor. La resistencia $R$ se mide en ohmios ($\Omega$). En un material óhmico, la caída de potencial es proporcional a la corriente, de acuerdo con la ley de Ohm.
+\[ V=IR\tag{2} \]
+Un circuito eléctrico consta de elementos conectados mediante conductores. La fuente suministra energía a las cargas y su fuerza electromotriz (fem) se representa con $\varepsilon$. En esta actividad se estudia la respuesta a un voltaje constante. Una fuente de voltaje alterno cambia de polaridad periódicamente y puede producir una señal sinusoidal.
+
+
+El inductor almacena energía en un campo magnético. En una bobina lineal de $N$ espiras, si cada espira enlaza el mismo flujo magnético $\Phi_B$, la inductancia $L$, medida en henrios (H), se expresa como
+\[ L=\frac{N\Phi_B}{I}\tag{3} \]
+
+Según la ley de voltajes de Kirchhoff, la suma algebraica de los voltajes en una trayectoria cerrada es cero. Para una fuente y $n$ caídas de potencial en serie,
+\[ \varepsilon=\sum_{i=1}^{n} V_i=V_1+\cdots+V_n.\tag{4} \]
+En el circuito RL, las caídas de potencial en el resistor y en el inductor son, respectivamente,
+\[ V_R=IR\tag{5} \]
+\[ V_L=L\frac{dI}{dt}\tag{6} \]
+\subsection*{Circuito RL}
+La figura 1 muestra los dos componentes conectados en serie con la fuente.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Figura1}{\includegraphics[width=.58\linewidth,height=.31\textheight,keepaspectratio]{images/Figura1}}\\[3pt]
+\small\textbf{Figura 1.} Circuito RL [3].
+\end{minipage}
+\end{center}
+
+Al conectar una fuente constante a un circuito RL con corriente inicial nula, la corriente aumenta a medida que el inductor almacena energía en su campo magnético.
+\[ I(t)=\frac{\varepsilon}{R}\left(1-e^{-Rt/L}\right)\tag{7} \]
+La corriente se aproxima a $\varepsilon/R$ y el voltaje del inductor tiende a cero. La constante de tiempo es
+\[ \tau_L=\frac{L}{R}\tag{8} \]
+En $t=\tau_L$, la corriente alcanza aproximadamente el $63{,}2\,\%$ de su valor final. El tiempo medio $t_{\mathrm{med}}$ corresponde a la mitad del cambio de corriente o, de forma equivalente, a la mitad del cambio de voltaje en el inductor.
+\[ \tau_L=\frac{t_{\mathrm{med}}}{\ln 2}\tag{9} \]
+Los circuitos RL se utilizan en filtros de audio y en sistemas de transmisión de energía para limitar la corriente.
+
+
+
+\section*{DESARROLLO}
+\subsection*{PARTE A. Procedimiento teórico del circuito RL}
+A partir de las ecuaciones (4), (5) y (6), se obtiene
+\[ \varepsilon=RI+L\frac{dI}{dt}. \]
+\paso{1}{Resuelva la ecuación diferencial de primer orden con $I(0)=0\,\mathrm{A}$ y compruebe la ecuación (7). Registre el procedimiento en la tabla 1.}
+\paso{2}{Derive la corriente de la ecuación (7) respecto del tiempo y anote $dI/dt$ en la tabla 1.}
+\paso{3}{Grafique el voltaje en el inductor $V_L(t)=L\,dI/dt$ para $L=10\,\mathrm{mH}$, $\varepsilon=2\,\mathrm{V}$ y $R=100\,\Omega$. Adjunte la gráfica debajo de la tabla 1.}
+\paso{4}{Calcule $\tau_L=L/R$. Muestre la conversión de milihenrios a henrios y de segundos a microsegundos en la tabla 1.}
+
+\textbf{Tabla 1. Resultados teóricos para el circuito RL, con $L=10\,\mathrm{mH}$, $\varepsilon=2\,\mathrm{V}$ y $R=100\,\Omega$}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{7cm}|P{10cm}|}\hline
+\textbf{Procedimiento} & \textbf{Respuesta}\\\hline\endhead
+Procedimiento para resolver la ecuación diferencial del circuito RL & Anote aquí su solución a la ecuación diferencial\\[1.1cm]\hline
+Derivada de la corriente $dI/dt$ (A/s) & Anote aquí la derivada de la solución\\[1.1cm]\hline
+Constante de tiempo $\tau$ ($\mu$s) & Anote aquí el valor de la constante de tiempo\\[1.1cm]\hline
+\end{longtable}\endgroup
+
+\grafica{Gráfica del voltaje $V_L$ en función del tiempo para el circuito RL}
+
+
+
+\subsection*{PARTE B. Procedimiento experimental, circuito RL}
+
+Antes de iniciar el experimento en HIVE, consulte estos tutoriales sobre el laboratorio remoto VISIR, cuyo funcionamiento es similar.
+
+Tutorial 1: \url{https://www.youtube.com/watch?v=qa2kuQJ3A6g&t=24s}
+
+Tutorial 2: \url{https://www.youtube.com/watch?v=XZUGIE4Lb1U&t=11s}
+
+\paso{1}{Acceda a la plataforma de HIVE que se encuentra disponible en el entorno del curso. Visualizará un entorno de trabajo como el mostrado en la figura 2, donde podrá construir circuitos resistivos.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Figura2}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura2}}\\[3pt]
+\small\textbf{Figura 2.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{2}{Al ingresar a la plataforma del laboratorio remoto HIVE, elija la opción de Acceder.}
+
+\paso{3}{Una vez dentro presione el botón de (+) que se encuentra en la tabla de circuitos (señalado con un círculo rojo en la figura 2), donde visualizará todos los componentes que puede añadir a su circuito.}
+
+\paso{4}{Añada un inductor de $10\,\mathrm{mH}$, señalado por un óvalo rojo en la figura 3 y también un resistor de $100\,\Omega$.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Fig4}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Fig4}}\\[3pt]
+\small\textbf{Figura 3.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{5}{Cierre la pestaña y monte el circuito de la figura 1 en la placa de prototipos. Utilice el resistor de $100\,\Omega$ y el inductor de $10\,\mathrm{mH}$.}
+
+\detalle{Desde la entrada llamada “Generador de funciones” conecte un cable que se dirija a uno de los extremos del resistor.}
+
+\detalle{Desde el otro extremo del resistor conecte un cable que se dirija a uno de los extremos del inductor.}
+
+\detalle{Desde el otro extremo del inductor conecte un cable que se dirija a la terminal de tierra “GND”.}
+
+\detalle{Puede guiarse con la figura 4 para configurar su placa.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Fig5}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Fig5}}\\[3pt]
+\small\textbf{Figura 4.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{6}{Conecte los canales del osciloscopio para medir los voltajes del generador y del inductor.}
+
+\detalle{Conecte el canal 1 del osciloscopio “Ch1” al primer extremo del resistor (el que está conectado al Generador de funciones).}
+
+\detalle{Conecte el canal 2 del osciloscopio “Ch2” al primer extremo del inductor (el que está conectado al resistor).}
+
+\detalle{Puede guiarse con la figura 5 para configurar su placa.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Fig6}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Fig6}}\\[3pt]
+\small\textbf{Figura 5.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{7}{Configure el generador de señales desde el menú inferior (opción 1 de la figura 6).}
+
+\detalle{Seleccione una señal cuadrada (opción 2 de la figura 6).}
+
+\detalle{Seleccione una frecuencia (opción 3 de la figura 6) de 100 Hz (puede modificar la frecuencia usando las opciones 5 y 6 de la figura 6).}
+
+\detalle{Seleccione un voltaje (opción 4 de la figura 6) de 2 V (puede modificar el voltaje usando las opciones 5 y 6 de la figura 6).}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Fig7}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Fig7}}\\[3pt]
+\small\textbf{Figura 6.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{8}{Antes de realizar una medición, en la sección de “Osciloscopio” cambie la escala de la división del eje del tiempo a un valor de $100\,\mu\mathrm{s}$, para esto, gire la perilla (opción 3, figura 7), para modificar esta escala. Cuando la mueva logrará ver que el valor señalado por la opción 2, cambia.}
+
+\paso{9}{Capture la señal de entrada (CH1) y el voltaje del inductor (CH2). Identifique el pico positivo de CH2 que sigue al flanco ascendente de la entrada y el decaimiento posterior.}
+
+\paso{10}{Determine el tiempo medio de respuesta $t_{1/2}$ según el siguiente procedimiento.}
+
+\detalle{Presione el botón 1 marcado con la flecha 1 de la figura 7.}
+
+\detalle{Amplíe el transitorio de CH2 hasta distinguir el cambio y la meseta final. Anote la escala de su captura en microsegundos por división.}
+
+\detalle{Marque el pico positivo y el punto a mitad de camino entre el voltaje inicial y el nivel final del mismo transitorio. Multiplique el número de divisiones horizontales entre las marcas por la escala de su captura.}
+
+\detalle{Presione de nuevo el botón de “Realizar medición” y tome una captura de la gráfica que se forme, colóquela en el espacio correspondiente de la tabla 2.}
+
+\detalle{Anote el tiempo medio en microsegundos en la tabla 2.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\conimagen{Fig8}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Fig8}}\\[3pt]
+\small\textbf{Figura 7.} Laboratorio remoto HIVE.
+\end{minipage}
+\end{center}
+
+\paso{11}{Calcule $\tau_{\mathrm{exp}}=t_{1/2}/\ln 2$ con el tiempo medio leído en la captura. Registre el cálculo y su resultado en microsegundos en la tabla 2.}
+
+\textbf{Tabla 2. Resultados experimentales para el circuito RL, con $L=10\,\mathrm{mH}$, $\varepsilon=2\,\mathrm{V}$ y $R=100\,\Omega$}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{7cm}|P{10cm}|}\hline
+\textbf{Procedimiento} & \textbf{Respuesta}\\\hline\endhead
+Tiempo medio de respuesta $t_{1/2}$ ($\mu$s) & Anote aquí el valor del tiempo medio\\[1.1cm]\hline
+Constante de tiempo $\tau_{\mathrm{exp}}$ ($\mu$s) & Anote aquí el valor de la constante de tiempo\\[1.1cm]\hline
+\end{longtable}\endgroup
+
+\grafica{Captura general de CH1 y CH2}
+
+\grafica{Detalle de CH2 con las marcas de lectura y la escala horizontal}
+
+\clearpage
+\subsection*{PARTE C. Discusión de resultados}
+
+\paso{1}{¿Se parecen las gráficas de voltaje en función del tiempo de las tablas 1 y 2? Explique las diferencias que observe.}
+
+\paso{2}{Con el resultado gráfico experimental obtenido, ¿se logra comprobar la solución teórica de la ecuación diferencial para el circuito RL? Si no es así, ¿por qué no lo considera? Comente.}
+
+\medskip\textbf{Análisis y conclusiones}\par
+\fbox{\parbox[c][10cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}
+
+\clearpage
+
+\section*{INSTRUMENTO DE EVALUACIÓN}
+
+La siguiente lista de cotejo permite evaluar cada parte de la actividad. Para obtener el puntaje completo, cumpla todos los criterios. Se descontarán puntos según los incumplimientos identificados.
+
+\begingroup\small\begin{longtable}{|P{1.8cm}|P{9.7cm}|P{2.1cm}|P{2.6cm}|}\hline
+\textbf{Parte} & \textbf{Criterios} & \textbf{Puntaje total} & \textbf{Puntaje obtenido}\\\hline\endhead
+Parte A & $\square$ Realiza de forma correcta el procedimiento para resolver la ecuación diferencial del circuito RL. & 40 & \\[4pt]\hline
+ & $\square$ Proporciona la solución correcta a la ecuación diferencial del circuito RL (ecuación 7) &  & \\[4pt]\hline
+ & $\square$ Realiza de forma correcta el procedimiento para obtener la derivada de la corriente $dI/dt$. &  & \\[4pt]\hline
+ & $\square$ Proporciona la solución correcta de la derivada de la corriente $dI/dt$ &  & \\[4pt]\hline
+ & $\square$ Realiza de forma correcta el procedimiento para obtener la constante de tiempo. &  & \\[4pt]\hline
+ & $\square$ Proporciona el valor correcto de la constante de tiempo. &  & \\[4pt]\hline
+ & $\square$ Adjunta la gráfica del voltaje en función del tiempo para el circuito RL. &  & \\[4pt]\hline
+ & $\square$ La gráfica del voltaje en función del tiempo para el circuito RL es correcta. &  & \\[4pt]\hline
+Parte B & $\square$ Realiza de forma correcta el procedimiento para obtener el tiempo medio de respuesta. & 40 & \\[4pt]\hline
+ & $\square$ Obtiene el tiempo medio a partir de las marcas y de la escala de su captura. &  & \\[4pt]\hline
+ & $\square$ Realiza de forma correcta el procedimiento para obtener la constante de tiempo. &  & \\[4pt]\hline
+ & $\square$ Proporciona el valor correcto de la constante de tiempo. &  & \\[4pt]\hline
+ & $\square$ Adjunta la gráfica del voltaje en función del tiempo para el circuito RL. &  & \\[4pt]\hline
+ & $\square$ La gráfica del voltaje en función del tiempo para el circuito RL es correcta. &  & \\[4pt]\hline
+ & $\square$ Adjunta la gráfica del voltaje para obtener el tiempo medio. &  & \\[4pt]\hline
+ & $\square$ La gráfica del voltaje para obtener el tiempo medio es correcta. &  & \\[4pt]\hline
+Parte C & $\square$ Realiza un análisis donde explique al menos los aspectos solicitados, puede extenderse a cualquier tópico que considere relevante & 20 & \\[4pt]\hline
+ & $\square$ Explica si los resultados obtenidos concuerdan con la teoría o si discrepan. &  & \\[4pt]\hline
+ & $\square$ Debe aplicar los conceptos y fórmulas relacionados al tema de estudio. &  & \\[4pt]\hline
+ & $\square$ Debe apoyar su conclusión con razonamiento científico y evidencia. &  & \\[4pt]\hline
+ & \textbf{Total} & \textbf{100} & \\[4pt]\hline
+\end{longtable}\endgroup
+
+\subsection*{Aspectos definidos para evaluar criterios experimentales}
+
+\detalle{Se cumple el 100\,\% de los elementos del criterio.}
+
+\detalle{El criterio se cumple entre el 70\% y 99\% de los elementos del criterio para la actividad experimental.}
+
+\detalle{El criterio se cumple entre el 40\% y 69\% de los elementos del criterio para la actividad experimental.}
+
+\detalle{El criterio se cumple en un grado menor al 40\% de los elementos del criterio de la actividad experimental.}
+
+\detalle{El criterio no está presente para la actividad experimental.}
+
+Fuente: Adaptación de Folsom Cordova, 2015. [En línea]: \url{https://www.fcusd.org/cms/lib03/CA01001934/Centricity/Domain/3740/PhysicsLabReportRubric.pdf}
+
+\section*{Referencias}
+
+[1] LabsLand. (2020). Laboratorio Remoto HIVE. [En línea]: \url{https://labsland.com/es}
+
+[2] Serway, R., Jewett, J. (2018). Física para ciencias e ingeniería. Volumen 2. Edición 10. Cengage learning. México, D.F. ISBN: 9786075266725.
+
+
+[3] Ugalde, K. J. (2022). Circuitos RC y RL [Material de curso]. Cátedra de Física para Ingeniería, Universidad Estatal a Distancia.
+
+\label{final}
+\end{document}

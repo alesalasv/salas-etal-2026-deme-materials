@@ -1,0 +1,292 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,graphicx,array,longtable}
+\usepackage[body={18cm,23.94cm}]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\raggedright
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\stepitem}[2]{\par\hangindent=2em\makebox[2em][l]{\textbf{#1.}}#2\par}
+\newcommand{\detailitem}[1]{\par\begingroup\leftskip=2em\hangindent=1.3em\makebox[1.3em][l]{$\bullet$}#1\par\endgroup}
+\newcommand{\plotbox}[1]{\par\medskip\begin{minipage}{\linewidth}
+\textbf{#1}\par\smallskip
+\fbox{\parbox[c][5cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\itshape Insert your plot here.}}
+\end{minipage}\par}
+% If an image is missing, display its path in the placeholder.
+\newcommand{\withimage}[2]{%
+  \begingroup
+  \def\missingimage{\fbox{\parbox[c][1.6cm][c]{.86\linewidth}{\centering\scriptsize\ttfamily images/\\#1}}}%
+  \IfFileExists{images/#1}{#2}{%
+  \IfFileExists{images/#1.pdf}{#2}{%
+  \IfFileExists{images/#1.png}{#2}{%
+  \IfFileExists{images/#1.jpg}{#2}{%
+  \IfFileExists{images/#1.jpeg}{#2}{%
+  \IfFileExists{images/#1.PNG}{#2}{%
+  \IfFileExists{images/#1.JPG}{#2}{\missingimage}}}}}}}%
+  \endgroup}
+\begin{document}
+\begin{center}
+\Large\bfseries EXPERIMENTAL ACTIVITY\\RC Circuits\\[4pt]
+\normalsize Total possible score\quad 100 points
+\end{center}
+
+
+\section*{LEARNING OBJECTIVES}
+\stepitem{a}{Solve the differential equation for an RC circuit with a constant-voltage source.}
+\stepitem{b}{Compare the theoretical solution with the RC circuit measurements using plots.}
+\section*{GENERAL INSTRUCTIONS}
+Download the activity template and complete all sections.
+\stepitem{1}{Check that the guide contains \pageref{final} pages.}
+\stepitem{2}{Read the theoretical background and identify the concepts you will use in the experiment.}
+\stepitem{3}{Follow the procedure in this guide and record your results in the template.}
+\stepitem{4}{Analyze the results and draw conclusions that explain the observed behavior.}
+Complete the activity individually and submit it through the course platform by the deadline specified in the course guidelines.
+
+\section*{THEORETICAL BACKGROUND}
+\subsection*{Electrical circuits}
+Electric charge $Q$ is measured in coulombs (C). Charges of the same sign repel each other, whereas charges of opposite signs attract each other. An object is electrically neutral when its positive and negative charges balance. Charge separation can lead to an electrical discharge, as in lightning.
+
+Charge carriers move more freely in a conductor than in an insulator. Electric current $I(t)$ is the rate at which net charge passes through a cross section of the conductor.
+\[ I(t)=\frac{dQ}{dt}\tag{1} \]
+In the International System of Units (SI), one ampere is equivalent to one coulomb per second ($1\,\mathrm{A}=1\,\mathrm{C/s}$).
+
+A potential difference can cause a net movement of charge. Voltage $V$ is the difference in electric potential energy per unit charge and is measured in volts ($1\,\mathrm{V}=1\,\mathrm{J/C}$). A conductor opposes the flow of current and dissipates energy as heat. Resistance $R$ is measured in ohms ($\Omega$). In an ohmic material, the voltage drop is proportional to the current, in accordance with Ohm's law.
+\[ V=IR\tag{2} \]
+An electrical circuit consists of components connected by conductors. The source supplies energy to the charges, and its electromotive force (emf) is denoted by $\varepsilon$. This activity examines the response to a constant voltage. An alternating-voltage source periodically reverses polarity and can produce a sinusoidal waveform.
+
+
+A capacitor stores energy in an electric field. Its capacitance $C$, measured in farads (F), relates the magnitude of the charge on one plate to the voltage across the plates.
+\[ C=\frac{Q}{V_C}\tag{3} \]
+
+According to Kirchhoff's voltage law, the algebraic sum of voltages around a closed loop is zero. For a source and $n$ voltage drops in series,
+\[ \varepsilon=\sum_{i=1}^{n} V_i=V_1+\cdots+V_n.\tag{4} \]
+In the RC circuit, the voltage drops across the resistor and the capacitor are, respectively,
+\[ V_R=IR\tag{5} \]
+\[ V_C=\frac{Q}{C}\tag{6} \]
+\subsection*{RC circuit}
+Figure 1 shows the two components connected in series with the source.
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura1}{\includegraphics[width=.58\linewidth,height=.31\textheight,keepaspectratio]{images/Figura1}}\\[3pt]
+\small\textbf{Figure 1.} RC circuit [3].
+\end{minipage}
+\end{center}
+
+When a constant-voltage source is connected to an RC circuit with an initially uncharged capacitor, the charge increases and approaches $C\varepsilon$.
+\[ Q(t)=C\varepsilon\left(1-e^{-t/(RC)}\right)\tag{7} \]
+The time constant of the circuit is
+\[ \tau_C=RC\tag{8} \]
+At $t=\tau_C$, the capacitor voltage reaches approximately $63.2\,\%$ of its final value. The half-response time $t_{\mathrm{half}}$ corresponds to half of the voltage change. For charging from zero initial charge, $V_C(t_{\mathrm{half}})=V_R(t_{\mathrm{half}})=\varepsilon/2$.
+\[ \tau_C=\frac{t_{\mathrm{half}}}{\ln 2}\tag{9} \]
+RC circuits are used for filtering in power supplies and chargers. Capacitor charging and discharging also play a role in devices such as pacemakers and defibrillators.
+
+
+\section*{ACTIVITY PROCEDURE}
+\subsection*{PART A. Theoretical procedure for the RC circuit}
+Combining Equations (4), (5), and (6) gives
+\[ \varepsilon=RI+\frac{Q}{C}=R\frac{dQ}{dt}+\frac{Q}{C}. \]
+\stepitem{1}{Solve the first-order differential equation with $Q(0)=0\,\mathrm{C}$ and verify Equation (7). Show your work in Table 1.}
+\stepitem{2}{Use Equation (1) to obtain the current during capacitor charging. Record your result in Table 1.}
+\stepitem{3}{Plot the voltage across the resistor $V_R(t)=RI(t)$ for $C=0.1\,\mu\mathrm{F}$, $\varepsilon=2\,\mathrm{V}$, and $R=1\,\mathrm{k}\Omega$. Insert the plot below Table 1.}
+\stepitem{4}{Calculate the time constant using Equation (8) and record your result in microseconds in Table 1.}
+
+\textbf{Table 1. Theoretical results for the RC circuit, with $C=0.1\,\mu\mathrm{F}$, $\varepsilon=2\,\mathrm{V}$, and $R=1\,\mathrm{k}\Omega$}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{7cm}|P{10cm}|}\hline
+\textbf{Procedure} & \textbf{Response}\\\hline\endhead
+Procedure for solving the RC circuit differential equation & Record your solution to the differential equation here\\[1.1cm]\hline
+Procedure for obtaining the current during capacitor charging & Record the derivative of the solution here\\[1.1cm]\hline
+Time constant $\tau$ ($\mu$s) & Record the value of the time constant here\\[1.1cm]\hline
+\end{longtable}\endgroup
+
+\plotbox{Voltage $V_R$ versus time for the RC circuit}
+
+\clearpage
+
+\subsection*{PART B. Experimental procedure for the RC circuit}
+
+Before starting the experiment in HIVE, consult the following tutorials on the VISIR remote laboratory, which operates in a similar way.
+
+Tutorial 1: \url{https://www.youtube.com/watch?v=qa2kuQJ3A6g&t=24s}
+
+Tutorial 2: \url{https://www.youtube.com/watch?v=XZUGIE4Lb1U&t=11s}
+
+\stepitem{1}{Access HIVE through the course platform. You will see a workspace like the one shown in Figure 2, where you can build resistive circuits.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura2}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura2}}\\[3pt]
+\small\textbf{Figure 2.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{2}{In the HIVE remote laboratory, select ``Advanced experimentation'' (Experimentación avanzada) and click ``Access'' (Acceder).}
+
+\stepitem{3}{Once inside, click the (+) button on the circuit panel (circled in red in Figure 2) to view the components available for your circuit.}
+
+\stepitem{4}{Add a $0.1\,\mu\mathrm{F}$ capacitor, highlighted by a red oval in Figure 3.}
+
+\stepitem{5}{Close the tab and assemble the circuit in Figure 1 on the breadboard. Use the $1\,\mathrm{k}\Omega$ resistor and the $0.1\,\mu\mathrm{F}$ capacitor.}
+
+\detailitem{Connect a wire from the terminal labeled ``Function generator'' (Generador de funciones) to one end of the resistor.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura3}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura3}}\\[3pt]
+\small\textbf{Figure 3.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\detailitem{Connect a wire from the other end of the resistor to one terminal of the capacitor.}
+
+\detailitem{Connect the other terminal of the capacitor to ground (GND).}
+
+\detailitem{Use Figure 4 as a guide when configuring the breadboard.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura4}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura4}}\\[3pt]
+\small\textbf{Figure 4.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{6}{Connect the oscilloscope channels to measure the generator and capacitor voltages.}
+
+\detailitem{Connect oscilloscope channel 1 (CH1) to the end of the resistor connected to the function generator.}
+
+\detailitem{Connect oscilloscope channel 2 (CH2) to the capacitor terminal connected to the resistor.}
+
+\detailitem{Use Figure 5 as a guide when configuring the breadboard.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura5}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura5}}\\[3pt]
+\small\textbf{Figure 5.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{7}{Configure the function generator using the lower menu (option 1 in Figure 6).}
+
+\detailitem{Select a square waveform (option 2 in Figure 6).}
+
+\detailitem{Set the frequency to 100 Hz (option 3 in Figure 6). Use options 5 and 6 in Figure 6 to adjust the frequency.}
+
+\detailitem{Set the voltage to 2 V (option 4 in Figure 6). Use options 5 and 6 in Figure 6 to adjust the voltage.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura6}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura6}}\\[3pt]
+\small\textbf{Figure 6.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{8}{Capture the input (CH1) and the capacitor voltage (CH2) during charging. To reconstruct the resistor voltage, subtract CH2 from CH1.}
+
+\stepitem{9}{Determine the half-response time $t_{1/2}$ as follows.}
+
+\detailitem{Click button 1, indicated by arrow 1 in Figure 7.}
+
+\detailitem{Zoom in on the CH2 transient until the transition and final plateau are visible. Record the displayed scale in microseconds per division.}
+
+\detailitem{Mark the start of the rise and the point halfway between the initial voltage and the final level of the same transient. Multiply the horizontal divisions between the marks by the scale on your screenshot.}
+
+\detailitem{Click ``Take measurement'' (Realizar medición) again, capture the resulting trace, and insert the screenshot in the space provided for Table 2.}
+
+\detailitem{Record the half-response time in microseconds in Table 2.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{Figura7}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/Figura7}}\\[3pt]
+\small\textbf{Figure 7.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{10}{Calculate $\tau_{\mathrm{exp}}=t_{1/2}/\ln 2$ using the half-response time read from your screenshot. Show the calculation and record your result in microseconds in Table 2.}
+
+\textbf{Table 2. Experimental results for the RC circuit, with $C=0.1\,\mu\mathrm{F}$, $\varepsilon=2\,\mathrm{V}$, and $R=1\,\mathrm{k}\Omega$}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{7cm}|P{10cm}|}\hline
+\textbf{Procedure} & \textbf{Response}\\\hline\endhead
+Half-response time $t_{1/2}$ ($\mu$s) & Record the half-response time here\\[1.1cm]\hline
+Time constant $\tau_{\mathrm{exp}}$ ($\mu$s) & Record the value of the time constant here\\[1.1cm]\hline
+\end{longtable}\endgroup
+
+\plotbox{Overview of the CH1 and CH2 traces}
+
+\plotbox{CH2 detail with the reading marks and horizontal scale}
+
+\clearpage
+\subsection*{PART C. Discussion of results}
+
+\stepitem{1}{Do the voltage-versus-time plots in Tables 1 and 2 look alike? Explain any differences you observe.}
+
+\stepitem{2}{Does the experimental plot confirm the theoretical solution of the differential equation for the RC circuit? If not, why not? Comment.}
+
+\medskip\textbf{Analysis and conclusions}\par
+\fbox{\parbox[c][10cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}
+
+\clearpage
+
+\section*{ASSESSMENT RUBRIC}
+
+The following checklist is used to assess each part of the activity. To receive full credit, meet all the criteria. Points will be deducted for unmet criteria.
+
+\begingroup\small\begin{longtable}{|P{1.8cm}|P{9.7cm}|P{2.1cm}|P{2.6cm}|}\hline
+\textbf{Part} & \textbf{Criteria} & \textbf{Total points} & \textbf{Points earned}\\\hline\endhead
+Part A & $\square$ Correctly carries out the procedure for solving the RC circuit differential equation. & 40 & \\[4pt]\hline
+ & $\square$ Provides the correct solution to the RC circuit differential equation (Equation 7). &  & \\[4pt]\hline
+ & $\square$ Correctly carries out the procedure for obtaining the current during capacitor charging. &  & \\[4pt]\hline
+ & $\square$ Provides the correct expression for the current during capacitor charging. &  & \\[4pt]\hline
+ & $\square$ Correctly carries out the procedure for obtaining the time constant. &  & \\[4pt]\hline
+ & $\square$ Provides the correct value of the time constant. &  & \\[4pt]\hline
+ & $\square$ Includes the voltage-versus-time plot for the RC circuit. &  & \\[4pt]\hline
+ & $\square$ The voltage-versus-time plot for the RC circuit is correct. &  & \\[4pt]\hline
+Part B & $\square$ Correctly carries out the procedure for obtaining the half-response time. & 40 & \\[4pt]\hline
+ & $\square$ Obtains the half-response time from the marks and scale on the screenshot. &  & \\[4pt]\hline
+ & $\square$ Correctly carries out the procedure for obtaining the time constant. &  & \\[4pt]\hline
+ & $\square$ Provides the correct value of the time constant. &  & \\[4pt]\hline
+ & $\square$ Includes the voltage-versus-time plot for the RC circuit. &  & \\[4pt]\hline
+ & $\square$ The voltage-versus-time plot for the RC circuit is correct. &  & \\[4pt]\hline
+ & $\square$ Includes the voltage plot used to determine the half-response time. &  & \\[4pt]\hline
+ & $\square$ The voltage plot used to determine the half-response time is correct. &  & \\[4pt]\hline
+Part C & $\square$ Provides an analysis addressing at least the requested aspects, with additional relevant topics if appropriate. & 20 & \\[4pt]\hline
+ & $\square$ Explains whether the results agree with or differ from the theory. &  & \\[4pt]\hline
+ & $\square$ Applies the concepts and formulas relevant to the topic. &  & \\[4pt]\hline
+ & $\square$ Supports the conclusion with scientific reasoning and evidence. &  & \\[4pt]\hline
+ & \textbf{Total} & \textbf{100} & \\[4pt]\hline
+\end{longtable}\endgroup
+
+\subsection*{Performance levels for the experimental assessment criteria}
+
+\detailitem{Meets 100\,\% of the elements of the criterion.}
+
+\detailitem{Meets between 70\% and 99\% of the elements of the criterion for the experimental activity.}
+
+\detailitem{Meets between 40\% and 69\% of the elements of the criterion for the experimental activity.}
+
+\detailitem{Meets fewer than 40\% of the elements of the criterion for the experimental activity.}
+
+\detailitem{The criterion is not demonstrated in the experimental activity.}
+
+Source: Adapted from Folsom Cordova, 2015. [Online]: \url{https://www.fcusd.org/cms/lib03/CA01001934/Centricity/Domain/3740/PhysicsLabReportRubric.pdf}
+
+\section*{References}
+
+[1] LabsLand. (2020). HIVE remote laboratory. [Online]: \url{https://labsland.com/es}
+
+[2] Serway, R., Jewett, J. (2018). Física para ciencias e ingeniería [Physics for scientists and engineers]. Vol. 2, 10th ed. Cengage Learning. Mexico City. ISBN: 9786075266725.
+
+
+[3] Ugalde, K. J. (2022). Circuitos RC y RL [RC and RL circuits; course material]. Chair of Physics for Engineering, Universidad Estatal a Distancia.
+
+\label{final}
+\end{document}

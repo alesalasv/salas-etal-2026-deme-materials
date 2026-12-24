@@ -1,0 +1,268 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{amsmath,amssymb,graphicx,array,longtable}
+\usepackage[body={18cm,23.94cm}]{geometry}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\familydefault}{\sfdefault}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\raggedright
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\stepitem}[2]{\par\hangindent=2em\makebox[2em][l]{\textbf{#1.}}#2\par}
+\newcommand{\detailitem}[1]{\par\begingroup\leftskip=2em\hangindent=1.3em\makebox[1.3em][l]{$\bullet$}#1\par\endgroup}
+\newcommand{\plotbox}[1]{\par\medskip\begin{minipage}{\linewidth}
+\textbf{#1}\par\smallskip
+\fbox{\parbox[c][5cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\centering\itshape Insert your plot here.}}
+\end{minipage}\par}
+% If an image is missing, display its path in the placeholder.
+\newcommand{\withimage}[2]{%
+  \begingroup
+  \def\missingimage{\fbox{\parbox[c][1.6cm][c]{.86\linewidth}{\centering\scriptsize\ttfamily images/\\#1}}}%
+  \IfFileExists{images/#1}{#2}{%
+  \IfFileExists{images/#1.pdf}{#2}{%
+  \IfFileExists{images/#1.png}{#2}{%
+  \IfFileExists{images/#1.jpg}{#2}{%
+  \IfFileExists{images/#1.jpeg}{#2}{%
+  \IfFileExists{images/#1.PNG}{#2}{%
+  \IfFileExists{images/#1.JPG}{#2}{\missingimage}}}}}}}%
+  \endgroup}
+\begin{document}
+\begin{center}
+\Large\bfseries EXPERIMENTAL ACTIVITY\\RLC Circuits\\[4pt]
+\normalsize Total possible score\quad 100 points
+\end{center}
+
+
+\section*{LEARNING OBJECTIVES}
+
+\stepitem{a}{Plot the theoretical amplitude of the voltage across the resistor as a function of the angular frequency of the source.}
+
+\stepitem{b}{Identify the set frequency at which the largest voltage across the resistor is observed and compare it with the theoretical resonant frequency.}
+
+\stepitem{c}{Formulate the second-order differential equation for the RLC circuit and verify a particular solution in sinusoidal steady state.}
+
+\section*{GENERAL INSTRUCTIONS}
+
+Read the entire guide and define the concepts you will use in the activity. Complete the template individually, including your procedures, measurements, analysis, and conclusions. Submit it through the course platform by the deadline specified in the course guidelines.
+
+
+
+\section*{THEORETICAL BACKGROUND}
+
+In a series circuit, the same current $I(t)$ flows through all components. Charge $Q(t)$ is measured in coulombs (C) and current in amperes (A):
+
+\[ I(t)=\frac{dQ}{dt}\tag{1} \]
+
+Ohm's law relates the voltage drop across a resistor to the current:
+
+\[ V_R=RI\tag{2} \]
+
+Resistance is measured in ohms ($\Omega$), capacitance in farads (F), and inductance in henries (H). A capacitor stores energy in an electric field, whereas an inductor stores energy in a magnetic field. The components are assumed to be ideal and their parameters constant. Kirchhoff's voltage law states that the algebraic sum of potential differences around a closed loop is zero. Under the passive sign convention, the source voltage equals the sum of the voltage drops across the components.
+
+\[ C=Q/V_C\tag{3} \]
+
+\[ L=N\Phi_B/I\tag{4} \]
+
+The expression for inductance assumes a linear inductor in which the same magnetic flux links all turns.
+
+\[ \varepsilon=V_R+V_C+V_L\tag{5} \]
+
+\[ V_R=RI\tag{6} \]
+
+\[ V_C=Q/C\tag{7} \]
+
+\[ V_L=L\frac{dI}{dt}\tag{8} \]
+
+\subsection*{RLC circuit}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{rlc1}{\includegraphics[width=.58\linewidth,height=.31\textheight,keepaspectratio]{images/rlc1}}\\[3pt]
+\small\textbf{Figure 1.} Series RLC circuit [3].
+\end{minipage}
+\end{center}
+
+For a sinusoidal source $\varepsilon(t)=\varepsilon_{\max}\sin(\omega_d t)$, the steady-state current amplitude, obtained using phasor analysis, is
+
+\[ I_{\max}(\omega_d)=\frac{\varepsilon_{\max}}{\sqrt{R^2+(\omega_d L-1/(\omega_d C))^2}}\tag{9} \]
+
+This expression describes neither the instantaneous current nor its transient component. The amplitude of the voltage across the resistor is proportional to the current amplitude. In the ideal series circuit model, both reach their maximum when the reactances cancel:
+
+\[ \omega_0=1/\sqrt{LC}\tag{10} \]
+
+\[ f_0=\omega_0/(2\pi)\tag{11} \]
+
+This activity examines the frequency response of the voltage across the resistor rather than the inductor. Use Equation (9) as the reference expression. A complete solution of the ordinary differential equation (ODE) and a phasor-based derivation are not required.
+
+\subsection*{Particular solution in sinusoidal steady state}
+
+For $R,L,C>0$, $\omega_d>0$, and $\varepsilon_{\max}>0$, the following particular solution is given in terms of charge:
+
+\[ Q_p(t)=A\sin(\omega_d t-\theta)\tag{12} \]
+
+\[ A=\frac{\varepsilon_{\max}}{\sqrt{(1/C-L\omega_d^2)^2+(R\omega_d)^2}}\tag{13} \]
+
+\[ \theta=\operatorname{atan2}(R\omega_d,1/C-L\omega_d^2)\tag{14} \]
+
+The function $\operatorname{atan2}(y,x)$ determines the angle in the correct quadrant. To facilitate verification without calculating the angle itself, define $D=\sqrt{(1/C-L\omega_d^2)^2+(R\omega_d)^2}$. Then
+
+\[ \cos\theta=\frac{1/C-L\omega_d^2}{D},\qquad \sin\theta=\frac{R\omega_d}{D}.\tag{15} \]
+
+Equation (12) represents only the steady-state charge response. No initial conditions are imposed, and you are not required to obtain the transient component of the general solution.
+
+
+
+\section*{ACTIVITY PROCEDURE}
+
+\subsection*{PART A. Theoretical procedure for the RLC circuit}
+
+\stepitem{1}{Apply Kirchhoff's voltage law and the relation $I=dQ/dt$ to derive the second-order differential equation in terms of charge for an RLC circuit with an alternating-voltage source $\varepsilon(t)$. Record your result in Table 1.}
+
+\stepitem{2}{By differentiation and direct substitution, verify that the particular solution (12) satisfies the differential equation obtained in step 1. Use Equations (13)--(15) and record your working in Table 1.}
+
+\stepitem{3}{From Equation (9), obtain the amplitude of the voltage across the resistor, $V_{R,\max}(\omega_d)=R I_{\max}(\omega_d)$.}
+
+\stepitem{4}{Plot $V_{R,\max}$ against $\omega_d=2\pi f$ for $f$ from 15 to 45 kHz, with $R=100\,\Omega$, $L=10\,\mathrm{mH}$, $C=2.2\,\mathrm{nF}$, and $\varepsilon_{\max}=2\,\mathrm{V}$ peak. Mark the theoretical maximum.}
+
+\stepitem{5}{Calculate the resonant angular frequency and resonant frequency using Equations (10) and (11).}
+
+\textbf{Table 1. Theoretical results for the RLC circuit}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{7cm}|P{10cm}|}\hline
+\textbf{Procedure} & \textbf{Response}\\\hline\endhead
+Differential equation & Record the differential equation here\\[1.1cm]\hline
+Mathematical verification of $Q_p(t)$ & Include derivatives, substitution, and simplification\\[1.1cm]\hline
+Amplitude of the voltage across the resistor & Write $V_{R,\max}(\omega_d)$\\[1.1cm]\hline
+Resonant angular frequency & Record the value of $\omega_0$\\[1.1cm]\hline
+Resonant frequency & Record the value of $f_0$\\[1.1cm]\hline
+\end{longtable}\endgroup
+
+\plotbox{Plot of the voltage amplitude across the resistor versus angular frequency for the RLC circuit}
+
+\subsection*{PART B. Experimental procedure for the RLC circuit}
+
+Before starting the experiment in HIVE, consult the following tutorials on the VISIR remote laboratory, which operates in a similar way.
+
+Tutorial 1: \url{https://www.youtube.com/watch?v=qa2kuQJ3A6g&t=24s}
+
+Tutorial 2: \url{https://www.youtube.com/watch?v=XZUGIE4Lb1U&t=11s}
+
+
+\stepitem{1}{Access the HIVE remote laboratory through the course platform.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{rlc2}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/rlc2}}\\[3pt]
+\small\textbf{Figure 2.} HIVE remote laboratory.
+\end{minipage}
+\end{center}
+
+\stepitem{2}{Click \textbf{+} on the breadboard to select the components specified in Part A.}
+
+\stepitem{3}{Starting at the generator output, connect the 2.2 nF capacitor, the 100 $\Omega$ resistor, and the 10 mH inductor in series, in that order. Connect the free end of the inductor to GND (Figure 3).}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{rlc3}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/rlc3}}\\[3pt]
+\small\textbf{Figure 3.} Circuit setup in HIVE. Follow the connection order specified in step 3.
+\end{minipage}
+\end{center}
+
+\stepitem{4}{Connect CH1 to the capacitor–resistor junction, referenced to GND.}
+
+\stepitem{5}{Select a 15 kHz sine wave centered on zero. Set the source to 2 V peak (4 V peak-to-peak) and keep the amplitude fixed throughout the sweep.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{rlc4}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/rlc4}}\\[3pt]
+\small\textbf{Figure 4.} Function generator in HIVE. Apply the settings specified in step 5.
+\end{minipage}
+\end{center}
+
+\stepitem{6}{Display CH1 and adjust the scales until a complete cycle and its extrema are visible.}
+
+\stepitem{7}{Click “Take measurement”. In Table 2, record the period in microseconds and the CH1 peak voltage, $\varepsilon_{R(\mathrm{exp})}$. If you read the voltage difference between the maximum and minimum, divide it by two to obtain the amplitude.}
+
+\begin{center}
+\begin{minipage}{\linewidth}\centering
+\withimage{rlc5}{\includegraphics[width=.88\linewidth,height=.31\textheight,keepaspectratio]{images/rlc5}}\\[3pt]
+\small\textbf{Figure 5.} HIVE oscilloscope. Use the connections described in step 4.
+\end{minipage}
+\end{center}
+
+\stepitem{8}{Repeat the measurement at each generator frequency in Table 2.}
+
+\stepitem{9}{With the period in microseconds, calculate $f_{\mathrm{exp}}=10^6/T_{\mathrm{exp}}$ in Hz and $\omega_{\mathrm{exp}}=2\pi f_{\mathrm{exp}}$ in rad/s.}
+
+\stepitem{10}{Plot $\varepsilon_{R(\mathrm{exp})}$ against $\omega_{\mathrm{exp}}$. Mark the largest recorded value.}
+
+\textbf{Table 2. Experimental voltages and frequencies for the RLC circuit}\par\nopagebreak
+
+\begingroup\small\begin{longtable}{|P{3cm}|P{3cm}|P{3cm}|P{3.9cm}|P{2.7cm}|}\hline
+\textbf{$f_{\mathrm{theo}}$ (Hz)} & \textbf{$T_{\mathrm{exp}}$ ($\mu$s)} & \textbf{$f_{\mathrm{exp}}$ (Hz)} & \textbf{$\omega_{\mathrm{exp}}$ (rad/s)} & \textbf{$\varepsilon_{R(\mathrm{exp})}$ (V)}\\\hline\endhead
+15000 &  &  &  & \\[4pt]\hline
+17000 &  &  &  & \\[4pt]\hline
+19000 &  &  &  & \\[4pt]\hline
+21000 &  &  &  & \\[4pt]\hline
+22000 &  &  &  & \\[4pt]\hline
+23000 &  &  &  & \\[4pt]\hline
+24000 &  &  &  & \\[4pt]\hline
+26000 &  &  &  & \\[4pt]\hline
+28000 &  &  &  & \\[4pt]\hline
+30000 &  &  &  & \\[4pt]\hline
+\end{longtable}\endgroup
+
+\plotbox{Experimental voltage versus angular frequency}
+
+\clearpage
+\subsection*{PART C. Discussion of results}
+
+\stepitem{1}{Does the graph in Table 2 show the resonant frequency?}
+
+\stepitem{2}{What is this resonant frequency?}
+
+\stepitem{3}{Does it agree with the theoretical resonant frequency you obtained in Table 1 of the theoretical procedure?}
+
+\medskip\textbf{Analysis and conclusions}\par
+\fbox{\parbox[c][10cm][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\strut}}
+
+\clearpage
+
+\section*{ASSESSMENT RUBRIC}
+
+Each criterion is scored up to the indicated maximum according to the accuracy, completeness, and justification of the evidence provided.
+
+\begingroup\small\begin{longtable}{|P{1.8cm}|P{9.7cm}|P{2.1cm}|P{2.6cm}|}\hline
+\textbf{Part} & \textbf{Criterion} & \textbf{Maximum points} & \textbf{Points earned}\\\hline\endhead
+A & Formulation of the second-order ODE & 8 & \\[4pt]\hline
+A & Mathematical verification: derivatives, substitution, and proof of equality & 8 & \\[4pt]\hline
+A & Derivation of the voltage amplitude function for the resistor & 6 & \\[4pt]\hline
+A & Theoretical plot as a function of angular frequency & 8 & \\[4pt]\hline
+A & Calculation of the resonant angular frequency & 5 & \\[4pt]\hline
+A & Calculation of the resonant frequency & 5 & \\[4pt]\hline
+B & Circuit setup and recording of measurements & 10 & \\[4pt]\hline
+B & Table of periods and CH1 peak voltages & 10 & \\[4pt]\hline
+B & Calculation of frequencies and conversion to rad/s & 10 & \\[4pt]\hline
+B & Experimental plot of amplitude versus angular frequency & 10 & \\[4pt]\hline
+C & Identification of the measured maximum and its frequency & 10 & \\[4pt]\hline
+C & Comparison with the theoretical resonant frequency and supported conclusion & 10 & \\[4pt]\hline
+ & \textbf{Total} & \textbf{100} & \\[4pt]\hline
+\end{longtable}\endgroup
+
+\section*{References}
+
+[1] LabsLand. (2020). HIVE remote laboratory. [Online]: \url{https://labsland.com/es}
+
+[2] Serway, R., Jewett, J. (2018). Física para ciencias e ingeniería [Physics for scientists and engineers]. Vol. 2, 10th ed. Cengage Learning. Mexico City. ISBN: 9786075266725.
+
+
+[3] Ugalde, K. J. (2022). Circuitos RC y RL [RC and RL circuits; course material]. Chair of Physics for Engineering, Universidad Estatal a Distancia.
+
+\label{final}
+\end{document}
